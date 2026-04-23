@@ -1,0 +1,116 @@
+ARRAY:
+#include<stdio.h>
+int main()
+{
+int arr[5] = {10,20,30,40,50};
+for(int i=0;i<5;i++)
+{
+printf("%d "
+,arr[i]);
+}
+return 0;
+}
+LINKED LIST:
+#include<stdio.h>
+#include<stdlib.h>
+struct Node{
+int data;
+struct Node* next;
+};
+struct Node* head=NULL;
+void insert(int x){
+struct Node* newNode = (struct
+Node*)malloc(sizeof(struct Node));
+newNode->data = x;
+newNode->next = head;
+head = newNode;
+}
+STACK:
+#include<stdio.h>
+#define MAX 5
+int stack[MAX], top=-1;
+void push(int x)
+{
+if(top==MAX-1)
+printf("Overflow");
+else
+stack[++top]=x;
+}
+void pop()
+{
+if(top==-1)
+printf("Underflow");
+else
+top--;
+}
+QUEUE:
+#include<stdio.h>
+#define MAX 5
+int queue[MAX], front=-1, rear=-1;
+void enqueue(int x)
+{
+if(rear==MAX-1)
+printf("Overflow");
+else
+{
+if(front==-1) front=0;
+queue[++rear]=x;
+}
+}
+void dequeue()
+{
+if(front==-1 || front>rear)
+printf("Underflow");
+else
+front++;
+}
+TREE:
+#include<stdio.h>
+#include<stdlib.h>
+struct Node
+{
+int data;
+struct Node* left;
+struct Node* right;
+};
+struct Node* createNode(int val)
+{
+struct Node* newNode = (struct
+Node*)malloc(sizeof(struct Node));
+newNode->data = val;
+newNode->left = newNode->right = NULL;
+return newNode;
+}
+void inorder(struct Node* root)
+{
+if(root!=NULL)
+{
+inorder(root->left);
+printf("%d "
+,root->data);
+inorder(root->right);
+}
+}
+GRAPH:
+#include<stdio.h>
+int graph[10][10], visited[10], queue[10];
+void BFS(int start)
+{
+int front=0, rear=0;
+queue[rear++] = start;
+visited[start] = 1;
+while(front<rear)
+{
+int node = queue[front++];
+printf("%d "
+,node);
+for(int i=0;i<5;i++)
+{
+if(graph[node][i] && !visited[i])
+{
+queue[rear++] = i;
+visited[i]=1;
+}
+}
+}
+}
